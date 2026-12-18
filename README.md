@@ -4,11 +4,11 @@ x-signal-radar is an offline topic radar for a bundled set of AI and tech signal
 
 The demo runs in the browser with no API keys and no network calls. The signals are sample data written for this project. They are labeled as X, arXiv, GitHub Trending, and Hacker News items so the filters have four sources to switch. The app does not fetch those sites.
 
-## ä¸­æ–‡ç®€ä»‹
+## 中文简介
 
-x-signal-radar æ˜¯ä¸€ä¸ªå¯ä»¥ç¦»çº¿è¿è¡Œçš„ AI / æŠ€æœ¯è¯é¢˜é›·è¾¾ã€‚å®ƒè¯»å–ä»“åº“è‡ªå¸¦çš„ç¤ºä¾‹ä¿¡å·ã€‚è¿™äº›ä¿¡å·åœ¨ç•Œé¢ä¸Šè¢«æ ‡æˆ Xã€arXivã€GitHub Trending å’Œ Hacker News çš„æ ·æœ¬æ¡ç›®ã€‚ç¨‹åºåªå¯¹æ ‡é¢˜åšå½’ä¸€åŒ–ï¼Œç”¨å¹³å‡é“¾æŽ¥å±‚æ¬¡èšç±»æŠŠç›¸è¿‘æ ‡é¢˜æ”¶æˆè¯é¢˜ï¼Œå†æ¯”è¾ƒæ•°æ®é›†æ—¶é’Ÿä¸Šæœ€è¿‘ 48 å°æ—¶ä¸Žå†å¾€å‰ 48 å°æ—¶çš„æ•°é‡ï¼Œå¾—åˆ° 0 åˆ° 100 çš„ velocity scoreã€‚é€‰ä¸­è¯é¢˜åŽå¯ä»¥å¯¼å‡ºä¸€ä»½ Markdown ç ”ç©¶ç®€æŠ¥ã€‚
+x-signal-radar 是一个可以离线运行的 AI / 技术话题雷达。它读取仓库自带的示例信号。这些信号在界面上被标成 X、arXiv、GitHub Trending 和 Hacker News 的样本条目。程序只对标题做归一化，用平均链接层次聚类把相近标题收成话题，再比较数据集时钟上最近 48 小时与再往前 48 小时的数量，得到 0 到 100 的 velocity score。选中话题后可以导出一份 Markdown 研究简报。
 
-ç¤ºä¾‹æ•°æ®æ˜¯ä¸ºæ¼”ç¤ºç¼–å†™çš„ï¼Œä¸æ˜¯å®žæ—¶æŠ“å–ã€‚åˆ†æ•°æè¿°çš„æ˜¯è¿™ä»½æ ·æœ¬æ–‡ä»¶å†…éƒ¨çš„åŠ é€Ÿæƒ…å†µï¼Œä¸èƒ½å½“æˆçœŸå®žçƒ­åº¦ã€æ˜Ÿæ ‡æˆ–å‡†ç¡®çŽ‡ã€‚ä¸éœ€è¦ API keyï¼Œä¹Ÿå¯ä»¥å®Œæ•´è¿è¡Œã€‚
+示例数据是为演示编写的，不是实时抓取。分数描述的是这份样本文件内部的加速情况，不能当成真实热度、星标或准确率。不需要 API key，也可以完整运行。
 
 ## Sample data
 
@@ -104,14 +104,14 @@ n = r + p
 
 heat     = 0 if n = 0, else r / n
 support  = min(1, n / 3)
-adjusted = 0 if n = 0, else 0.5 + (heat - 0.5) Ã— support
+adjusted = 0 if n = 0, else 0.5 + (heat - 0.5) × support
 volume   = min(1, r / 6)
 breadth  = min(1, distinct recent sources / 4)
 
-score    = round(55 Ã— adjusted + 30 Ã— volume + 15 Ã— breadth)
+score    = round(55 × adjusted + 30 × volume + 15 × breadth)
 ```
 
-Heat is the share of in-window signals that arrived recently. Support holds a thin sample near the neutral value 0.5 until three signals sit in the two windows. Volume and breadth then account for how many signals arrived and how many sources they came from. The weights sum to 100, and each component is capped at 1, so the score stays in 0â€“100.
+Heat is the share of in-window signals that arrived recently. Support holds a thin sample near the neutral value 0.5 until three signals sit in the two windows. Volume and breadth then account for how many signals arrived and how many sources they came from. The weights sum to 100, and each component is capped at 1, so the score stays in 0–100.
 
 On the bundled file, PocketReason scores **86** (5 recent, 1 prior, 4 sources) and Wattmark scores **23** (1 recent, 3 prior, 1 source). Those two results are locked by tests. The arithmetic is written out in [docs/architecture.md](docs/architecture.md).
 

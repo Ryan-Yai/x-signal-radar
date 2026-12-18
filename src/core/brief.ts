@@ -43,9 +43,9 @@ export function renderBrief(topic: TopicCluster, input: BriefInput): string {
     `- Prior window: after ${velocity.priorStart} and through ${velocity.recentStart} (${velocity.priorHours} hours): ${velocity.priorCount} signals`,
     `- Earlier signals outside both windows: ${velocity.olderCount}`,
     `- Heat: ${velocity.heat.toFixed(4)}. Recent signals divided by signals in the two windows. Empty windows use 0.`,
-    `- Momentum: ${velocity.momentum.toFixed(4)}. (recent âˆ’ prior) / (recent + prior). When the two windows contain at least one signal, momentum = 2 Ã— heat âˆ’ 1. Otherwise momentum is 0.`,
+    `- Momentum: ${velocity.momentum.toFixed(4)}. (recent − prior) / (recent + prior). When the two windows contain at least one signal, momentum = 2 × heat − 1. Otherwise momentum is 0.`,
     `- Support: ${velocity.support.toFixed(4)}. min(1, signals in the two windows / ${VELOCITY.supportCap}).`,
-    `- Adjusted heat: ${velocity.heatAdjusted.toFixed(4)}. 0.5 + (heat âˆ’ 0.5) Ã— support, or 0 when both windows are empty. Support pulls a thin sample toward neutral.`,
+    `- Adjusted heat: ${velocity.heatAdjusted.toFixed(4)}. 0.5 + (heat − 0.5) × support, or 0 when both windows are empty. Support pulls a thin sample toward neutral.`,
     `- Volume: ${velocity.volume.toFixed(4)}. Recent signals / ${VELOCITY.volumeCap}, capped at 1.`,
     `- Breadth: ${velocity.breadth.toFixed(4)}. Distinct sources in the recent window / ${VELOCITY.breadthCap}, capped at 1. Recent sources: ${recentSources || "none"}.`,
     `- Blend: ${formatScoreMath(velocity)}`,
@@ -93,7 +93,7 @@ function recentSourceLabels(topic: TopicCluster): string {
 
 function signalBlock(signal: Signal): string[] {
   return [
-    `### ${signal.id} Â· ${SOURCE_META[signal.source].label} Â· ${signal.publishedAt}`,
+    `### ${signal.id} · ${SOURCE_META[signal.source].label} · ${signal.publishedAt}`,
     "",
     `**${signal.title}**`,
     "",

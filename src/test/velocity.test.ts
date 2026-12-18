@@ -121,7 +121,7 @@ describe("scoreVelocity", () => {
 
     for (const cluster of clusters) {
       expect(Math.round(scoreRaw(cluster.velocity) + 1e-9)).toBe(cluster.velocity.score);
-      expect(formatScoreMath(cluster.velocity)).toContain(`â†’ ${cluster.velocity.score}`);
+      expect(formatScoreMath(cluster.velocity)).toContain(`→ ${cluster.velocity.score}`);
     }
   });
 });

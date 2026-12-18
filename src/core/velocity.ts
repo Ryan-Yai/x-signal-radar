@@ -122,7 +122,7 @@ export function scoreRaw(parts: Pick<VelocityResult, "heatAdjusted" | "volume" |
 export function formatScoreMath(result: VelocityResult): string {
   const raw = scoreRaw(result);
   const weights = VELOCITY.weights;
-  return `${weights.heat} Ã— ${result.heatAdjusted.toFixed(4)} + ${weights.volume} Ã— ${result.volume.toFixed(4)} + ${weights.breadth} Ã— ${result.breadth.toFixed(4)} = ${raw.toFixed(4)} â†’ ${result.score}`;
+  return `${weights.heat} × ${result.heatAdjusted.toFixed(4)} + ${weights.volume} × ${result.volume.toFixed(4)} + ${weights.breadth} × ${result.breadth.toFixed(4)} = ${raw.toFixed(4)} → ${result.score}`;
 }
 
 function clamp(value: number, min: number, max: number): number {

@@ -82,7 +82,7 @@ breadth   = min(1, distinct sources in the recent window / 4)
 score     = round(55 * adjusted + 30 * volume + 15 * breadth)
 ```
 
-Heat is the share of in-window signals that landed in the recent window. Support pulls that share toward 0.5 until three signals sit inside the two windows, so a single new row does not look like a saturated burst. Volume and breadth then give weight to how many signals arrived and how many sources they came from. The weights 55, 30, and 15 sum to 100, and each component is capped at 1, so the rounded score stays in 0â€“100.
+Heat is the share of in-window signals that landed in the recent window. Support pulls that share toward 0.5 until three signals sit inside the two windows, so a single new row does not look like a saturated burst. Volume and breadth then give weight to how many signals arrived and how many sources they came from. The weights 55, 30, and 15 sum to 100, and each component is capped at 1, so the rounded score stays in 0–100.
 
 Momentum is the signed form of the same split: `(r - p) / n` when `n > 0`, and 0 otherwise. When `n > 0`, momentum = `2 * heat - 1`.
 
