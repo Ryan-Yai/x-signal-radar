@@ -18,7 +18,7 @@ export function ScoreRing({ score, size = 72 }: ScoreRingProps) {
       height={size}
       viewBox={`0 0 ${size} ${size}`}
       role="img"
-      aria-label={`Velocity score ${score} out of 100`}
+      aria-label={`话题热度分 ${score}，满分 100`}
     >
       <circle className="score-track" cx={center} cy={center} r={radius} strokeWidth={stroke} />
       <circle

@@ -208,7 +208,7 @@ export async function loadLiveDataset(fetchFn: typeof fetch = fetch): Promise<Si
   const settled = await Promise.allSettled(
     LIVE_SOURCES.map(async (source) => {
       const response = await fetchFn(`/api/proxy?source=${source.key}`);
-      if (!response.ok) throw new Error(`${source.label} proxy returned ${response.status}`);
+      if (!response.ok) throw new Error(`${source.label} 代理返回 ${response.status}`);
       return { source, signals: await source.parse(response) };
     }),
   );
@@ -230,21 +230,21 @@ export async function loadLiveDataset(fetchFn: typeof fetch = fetch): Promise<Si
     a.publishedAt < b.publishedAt ? -1 : a.publishedAt > b.publishedAt ? 1 : 0,
   );
   if (signals.length === 0) {
-    throw new Error(`Live sources returned no signals (failed: ${failedLabels.join(", ") || "none"})`);
+    throw new Error(`实时数据源没有返回任何信号（失败：${failedLabels.join("、") || "无"}）`);
   }
 
   const fetchedAt = new Date().toISOString();
   const failureNote =
-    failedLabels.length > 0 ? ` ${failedLabels.join(", ")} did not respond and is missing from this view.` : "";
+    failedLabels.length > 0 ? ` ${failedLabels.join("、")} 没有响应，未包含在当前视图中。` : "";
   return {
     id: "live",
-    label: `Live signals (${okLabels.join(", ")})`,
+    label: `实时信号（${okLabels.join("、")}）`,
     kind: "live",
     asOf: fetchedAt,
     notice:
-      `Live data fetched ${fetchedAt} from ${okLabels.join(", ")} via this site's proxy. ` +
-      `X is not connected (its API is paid). Scores describe acceleration inside this fetched set, ` +
-      `not audience size on any platform.${failureNote}`,
+      `实时数据于 ${fetchedAt} 经本站代理从 ${okLabels.join("、")} 抓取。` +
+      `X 未连接（其 API 收费）。分数描述的是这批抓取数据内部的加速情况，` +
+      `不是任何平台上的受众规模。${failureNote}`,
     signals,
   };
 }

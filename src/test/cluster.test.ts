@@ -217,7 +217,7 @@ describe("loaders", () => {
       "ready",
       "ready",
     ]);
-    await expect(liveLoaders[0].load()).rejects.toThrow(/not configured/i);
+    await expect(liveLoaders[0].load()).rejects.toThrow(/未连接/);
   });
 });
 

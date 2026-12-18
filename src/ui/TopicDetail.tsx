@@ -5,7 +5,7 @@ import type { TopicCluster } from "../core/cluster";
 import { countsByDay } from "../core/series";
 import { VELOCITY, formatScoreMath } from "../core/velocity";
 import { SOURCE_META } from "../sources";
-import { formatDay, formatSigned, formatUtc } from "./format";
+import { engagementLabel, formatDay, formatSigned, formatUtc } from "./format";
 import { ScoreRing } from "./ScoreRing";
 import { Sparkline } from "./Sparkline";
 
@@ -29,20 +29,20 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, kind, onRes
     return (
       <section className="detail" ref={panelRef} data-testid="topic-detail">
         <div className="empty-copy">
-          <p className="kicker">Topic</p>
-          <h2>{mode === "missing" ? "Topic not in this view" : "No signals"}</h2>
+          <p className="kicker">话题</p>
+          <h2>{mode === "missing" ? "当前视图里没有这个话题" : "没有信号"}</h2>
           <p>
             {mode === "missing"
-              ? "The selected topic has no signals under the current source filters and search."
-              : "Clear the search or turn a source back on."}
+              ? "所选话题在当前来源筛选和搜索条件下没有信号。"
+              : "清空搜索，或重新打开一个数据来源。"}
           </p>
           <div className="button-row">
             <button type="button" className="ghost" onClick={onReset}>
-              Reset filters
+              重置筛选
             </button>
             {mode === "missing" && topTopicId ? (
               <Link className="button" to={`/topics/${topTopicId}`}>
-                Open the top topic
+                打开热度最高的话题
               </Link>
             ) : null}
           </div>
@@ -63,10 +63,10 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, kind, onRes
       <div className="detail-hero">
         <div className="score-block">
           <ScoreRing score={velocity.score} size={108} />
-          <span>Velocity</span>
+          <span>话题热度分</span>
         </div>
         <div>
-          <p className="kicker">Topic</p>
+          <p className="kicker">话题</p>
           <h2 id="topic-heading">{topic.label}</h2>
           <p className="representative">{representative?.title}</p>
         </div>
@@ -74,48 +74,48 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, kind, onRes
 
       <dl className="window-counts">
         <div>
-          <dt>Recent</dt>
+          <dt>近48小时</dt>
           <dd>{velocity.recentCount}</dd>
         </div>
         <div>
-          <dt>Prior</dt>
+          <dt>前48小时</dt>
           <dd>{velocity.priorCount}</dd>
         </div>
         <div>
-          <dt>Earlier</dt>
+          <dt>更早</dt>
           <dd>{velocity.olderCount}</dd>
         </div>
         <div>
-          <dt>Sources</dt>
+          <dt>来源数</dt>
           <dd>{velocity.uniqueRecentSources}</dd>
         </div>
       </dl>
 
       <p className="fine">
-        Windows end {formatUtc(velocity.now)}. Recent is the {velocity.recentHours} hours through that clock. Prior is
-        the {velocity.priorHours} hours before it. A signal exactly on a boundary counts toward the older side.
+        统计窗口截止于 {formatUtc(velocity.now)}。近48小时指截止到该时刻的 {velocity.recentHours} 小时，前48小时指再往前的{" "}
+        {velocity.priorHours} 小时。恰好落在边界上的信号算进较早的一边。
       </p>
 
       <div className="meters">
         <Meter
-          label="Adjusted heat"
+          label="调整后热度"
           value={velocity.heatAdjusted}
-          hint={`Heat ${velocity.heat.toFixed(2)} is the recent share of the ${velocity.recentCount + velocity.priorCount} in-window signals. Momentum ${formatSigned(velocity.momentum)}. Support ${velocity.support.toFixed(2)} pulls thin samples toward 0.50.`}
+          hint={`热度 ${velocity.heat.toFixed(2)} 是两个窗口内 ${velocity.recentCount + velocity.priorCount} 条信号中近48小时所占的比例。动量 ${formatSigned(velocity.momentum)}。样本支撑 ${velocity.support.toFixed(2)} 会把样本太少的话题拉向中性值 0.50。`}
         />
         <Meter
-          label="Volume"
+          label="数量"
           value={velocity.volume}
-          hint={`${velocity.recentCount} recent signals, divided by ${VELOCITY.volumeCap} and capped at 1.`}
+          hint={`近48小时 ${velocity.recentCount} 条信号，除以 ${VELOCITY.volumeCap} 后封顶为 1。`}
         />
         <Meter
-          label="Breadth"
+          label="来源广度"
           value={velocity.breadth}
-          hint={`${velocity.uniqueRecentSources} distinct sources in the recent window, divided by ${VELOCITY.breadthCap} and capped at 1.`}
+          hint={`近48小时内来自 ${velocity.uniqueRecentSources} 个不同来源，除以 ${VELOCITY.breadthCap} 后封顶为 1。`}
         />
         <Meter
-          label="Support"
+          label="样本支撑"
           value={velocity.support}
-          hint={`${velocity.recentCount + velocity.priorCount} signals sit in the two scoring windows. Support reaches 1 at ${VELOCITY.supportCap}.`}
+          hint={`两个计分窗口里共有 ${velocity.recentCount + velocity.priorCount} 条信号，达到 ${VELOCITY.supportCap} 条时样本支撑为 1。`}
         />
       </div>
 
@@ -124,18 +124,18 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, kind, onRes
       </p>
 
       <div className="detail-block">
-        <h3>Signals by day</h3>
+        <h3>每日信号量</h3>
         <Sparkline counts={counts} peak={Math.max(...counts, 1)} />
         <p className="sr-only">{dayText}</p>
         <p className="fine">
-          {days.length > 0 ? `${formatDay(days[0])} to ${formatDay(days[days.length - 1])}` : "No dated signals"} · UTC
-          days from the bundled file. The line is scaled to this topic.
+          {days.length > 0 ? `${formatDay(days[0])} 至 ${formatDay(days[days.length - 1])}` : "没有带日期的信号"} · 按 UTC
+          日期统计。曲线按该话题自身的最大值缩放。
         </p>
       </div>
 
       {topic.sharedTerms.length > 0 ? (
         <div className="detail-block">
-          <h3>Shared title terms</h3>
+          <h3>标题共同词</h3>
           <ul className="chips">
             {topic.sharedTerms.map((term) => (
               <li key={term}>{term}</li>
@@ -145,7 +145,7 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, kind, onRes
       ) : null}
 
       <div className="detail-block">
-        <h3>Clustered signals</h3>
+        <h3>聚类信号</h3>
         <ol className="signal-list">
           {newest.map((signal) => (
             <li key={signal.id}>
@@ -157,9 +157,9 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, kind, onRes
               <p className="signal-title">{signal.title}</p>
               <p className="signal-summary">{signal.summary}</p>
               <p className="fine">
-                {signal.author} · {signal.engagement.count} {signal.engagement.kind} ·{" "}
+                {signal.author} · {engagementLabel(signal.engagement.kind)} {signal.engagement.count} ·{" "}
                 <a href={signal.sampleLocator} rel="noreferrer">
-                  Source link
+                  原文链接
                 </a>
               </p>
             </li>
@@ -203,13 +203,13 @@ function BriefPanel({ markdown, filename }: { markdown: string; filename: string
   return (
     <div className="detail-block brief-block">
       <div className="brief-bar">
-        <h3>Research brief</h3>
+        <h3>研究简报</h3>
         <div className="button-row">
           <button type="button" className="button" onClick={() => downloadMarkdown(filename, markdown)}>
-            Download Markdown
+            下载 Markdown
           </button>
           <button type="button" className="ghost" onClick={() => void copy()}>
-            {copyState === "copied" ? "Copied" : copyState === "failed" ? "Copy failed" : "Copy brief"}
+            {copyState === "copied" ? "已复制" : copyState === "failed" ? "复制失败" : "复制简报"}
           </button>
         </div>
       </div>

@@ -109,7 +109,7 @@ export function RadarPage() {
   return (
     <div className="app">
       <a className="skip" href="#topic-list">
-        Skip to topics
+        跳到话题列表
       </a>
       <header className="topbar">
         <div className="brand">
@@ -117,26 +117,26 @@ export function RadarPage() {
             <span className="mark-sweep" />
           </span>
           <div>
-            <p className="kicker">{live ? "Live data · HN + arXiv + GitHub" : loadState === "loading" ? "Loading live data…" : "Sample data · offline fallback"}</p>
+            <p className="kicker">{live ? "实时数据 · HN + arXiv + GitHub" : loadState === "loading" ? "正在加载实时数据…" : "示例数据 · 离线回退"}</p>
             <h1>x-signal-radar</h1>
           </div>
         </div>
         <p className="tagline">
           {live
-            ? "Clusters near-duplicate AI and tech headlines from Hacker News, arXiv, and GitHub, then scores which topics sped up."
-            : "Clusters near-duplicate headlines from a bundled set of AI and tech signals, then scores which topics sped up."}
+            ? "把 Hacker News、arXiv、GitHub 上相近的 AI 与科技标题聚成话题，并算出哪些话题正在加速变热。"
+            : "把内置的 AI 与科技信号中相近的标题聚成话题，并算出哪些话题正在加速变热。"}
         </p>
         <dl className="stats">
           <div>
-            <dt>Signals</dt>
+            <dt>信号</dt>
             <dd>{dataset.signals.length}</dd>
           </div>
           <div>
-            <dt>Topics</dt>
+            <dt>话题</dt>
             <dd>{topics.length}</dd>
           </div>
           <div>
-            <dt>{live ? "Fetched" : "Dataset clock"}</dt>
+            <dt>{live ? "抓取时间" : "数据时钟"}</dt>
             <dd>{formatUtc(dataset.asOf)}</dd>
           </div>
         </dl>
@@ -145,16 +145,15 @@ export function RadarPage() {
       <p className="banner" data-testid="data-banner">
         {live ? (
           <>
-            <strong>{dataset.signals.length} live signals.</strong> {dataset.notice}
+            <strong>{dataset.signals.length} 条实时信号。</strong> {dataset.notice}
           </>
         ) : loadState === "loading" ? (
           <>
-            <strong>Loading live signals…</strong> Showing the bundled sample dataset meanwhile.
+            <strong>正在加载实时信号…</strong> 先显示内置示例数据。
           </>
         ) : (
           <>
-            <strong>{dataset.signals.length} fictional signals.</strong> Live sources were unreachable, so this is the
-            bundled sample fallback. {dataset.notice}
+            <strong>{dataset.signals.length} 条虚构信号。</strong> 实时数据源连不上，当前显示的是内置示例数据。 {dataset.notice}
           </>
         )}
       </p>
@@ -175,18 +174,18 @@ export function RadarPage() {
 
         <main className="list-pane" id="topic-list">
           <div className="list-head">
-            <h2>Topics</h2>
+            <h2>话题</h2>
             <p>
-              {topics.length} topics from {filtered.length} {live ? "live" : "sample"} signals
-              {dayStart && dayEnd ? ` · ${dayStart} to ${dayEnd}` : ""}. Press / to search.
+              {topics.length} 个话题，来自 {filtered.length} 条{live ? "实时" : "示例"}信号
+              {dayStart && dayEnd ? ` · ${dayStart} 至 ${dayEnd}` : ""}。按 / 搜索。
             </p>
           </div>
           {topics.length === 0 ? (
             <div className="empty-copy">
-              <h2>No signals</h2>
-              <p>Nothing in the current dataset matches these filters.</p>
+              <h2>没有信号</h2>
+              <p>当前数据里没有符合这些筛选条件的内容。</p>
               <button type="button" className="button" onClick={resetFilters}>
-                Reset filters
+                重置筛选
               </button>
             </div>
           ) : (
@@ -212,7 +211,7 @@ export function RadarPage() {
                         <span className="topic-title">{representative?.title}</span>
                         <span className="topic-meta">
                           <span>
-                            {topic.signals.length} signals · {topic.velocity.recentCount} recent
+                            {topic.signals.length} 条信号 · 近48小时 {topic.velocity.recentCount} 条
                           </span>
                           <span className="source-row">
                             {topic.sources.map((source) => (
@@ -225,7 +224,7 @@ export function RadarPage() {
                       </span>
                       <span className="spark-wrap">
                         <Sparkline counts={counts} peak={peak} />
-                        <span className="fine">per day</span>
+                        <span className="fine">每日</span>
                       </span>
                     </Link>
                   </li>
@@ -248,9 +247,9 @@ export function RadarPage() {
 
       <footer className="footer">
         <p>
-          x-signal-radar · MIT · {liveLoaders.filter((loader) => loader.status === "ready").length} of{" "}
-          {liveLoaders.length} live adapters connected (X is paid, not connected) ·{" "}
-          {live ? "fetched" : "sample clock"} {formatUtc(dataset.asOf)}
+          x-signal-radar · MIT · 已连接 {liveLoaders.filter((loader) => loader.status === "ready").length}/
+          {liveLoaders.length} 个实时数据源（X 的 API 收费，未连接）·{" "}
+          {live ? "抓取于" : "示例时钟"} {formatUtc(dataset.asOf)}
         </p>
       </footer>
     </div>

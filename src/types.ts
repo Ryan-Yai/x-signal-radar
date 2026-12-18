@@ -2,6 +2,14 @@ export type SourceId = "x" | "arxiv" | "github" | "hackernews";
 
 export type EngagementKind = "likes" | "comments" | "stars" | "points";
 
+/** Chinese display labels for engagement kinds. */
+export const ENGAGEMENT_LABELS: Record<EngagementKind, string> = {
+  likes: "点赞",
+  comments: "评论",
+  stars: "Star",
+  points: "分数",
+};
+
 /** Display-only engagement count (sample value or live count). Scoring does not read it. */
 export interface SampleEngagement {
   kind: EngagementKind;

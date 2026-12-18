@@ -167,8 +167,8 @@ describe("loadLiveDataset", () => {
     const dataset = await loadLiveDataset(fetchFn);
     expect(dataset.kind).toBe("live");
     expect(dataset.signals.map((signal) => signal.id)).toEqual(["hn-1", "gh-7"]);
-    expect(dataset.notice).toContain("arXiv did not respond");
-    expect(dataset.notice).toContain("X is not connected");
+    expect(dataset.notice).toContain("arXiv 没有响应");
+    expect(dataset.notice).toContain("X 未连接");
   });
 
   it("throws when every source fails so the caller can fall back", async () => {
@@ -177,6 +177,6 @@ describe("loadLiveDataset", () => {
       arxiv: () => new Response("boom", { status: 502 }),
       github: () => new Response("boom", { status: 502 }),
     });
-    await expect(loadLiveDataset(fetchFn)).rejects.toThrow(/no signals/);
+    await expect(loadLiveDataset(fetchFn)).rejects.toThrow(/没有返回任何信号/);
   });
 });

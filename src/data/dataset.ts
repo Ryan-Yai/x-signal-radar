@@ -5,12 +5,12 @@ import { SAMPLE_SIGNALS } from "./sampleSignals";
 export const DATASET_AS_OF = "2026-12-17T18:00:00.000Z";
 
 export const SAMPLE_NOTICE =
-  "Sample data. These signals were written for this demo. They are not live posts, papers, or repositories, and the counts are not measurements of a real audience.";
+  "示例数据。这些信号是为演示编写的，不是真实的帖子、论文或仓库，里面的数字也不是真实受众的测量值。";
 
 export function getSampleDataset(): SignalDataset {
   return {
     id: "sample",
-    label: "Bundled sample dataset",
+    label: "内置示例数据",
     kind: "sample",
     asOf: DATASET_AS_OF,
     notice: SAMPLE_NOTICE,
