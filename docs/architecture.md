@@ -1,9 +1,9 @@
 # Architecture
 
-x-signal-radar is a single-page app. On load it tries the live path first: Hacker News, arXiv, and GitHub signals fetched through the same-origin Cloudflare Pages Function at `/api/proxy` (`functions/api/proxy.js`). If every live source fails, it falls back to the bundled sample file and labels the screen as sample mode. Either way, clustering, scoring, and the Markdown brief are pure functions over the loaded dataset. The React view calls those functions and renders the result.
+x-signal-radar is a single-page app. The demo path is synchronous and local: the bundled sample file is the only dataset the screen reads. Clustering, scoring, and the Markdown brief are pure functions. The React view calls those functions and renders the result.
 
 ```
-live signals via /api/proxy (sample fallback)
+bundled sample signals
         |
         v
 source filter + text search
@@ -22,15 +22,15 @@ velocity score for each topic
         +--> Markdown research brief
 ```
 
-The live adapters in `src/adapters/live.ts` map each upstream response (HN Algolia JSON, arXiv Atom XML, GitHub search JSON) to the same signal record the sample file uses. X has no live adapter because its API is paid; its loader still throws "not configured".
+Live adapters sit beside this path. They implement the same loader interface and throw if called. The screen lists them as not configured and does not call them.
 
-## Signal record
+## Sample record
 
-Each signal has an id, a source label (`x`, `arxiv`, `github`, or `hackernews`), a title, a summary, an author, a timestamp, a locator (an `example.com` URL in the sample file, the real link in live mode), and an engagement count. The engagement count is displayed and then ignored by the score.
+Each signal has an id, a source label (`x`, `arxiv`, `github`, or `hackernews`), a title, a summary, an author, a timestamp, a sample locator on `example.com`, and a sample engagement count. The engagement count is displayed and then ignored by the score.
 
 Clustering reads the title only. The summary is context for the detail view and the brief.
 
-In sample mode the dataset clock is `2026-12-17T18:00:00.000Z`, so opening the app tomorrow does not move the numbers. In live mode the clock is the fetch time, so scores move as new signals arrive. The worked examples below use the sample dataset.
+The dataset clock is `2026-12-17T18:00:00.000Z`. Every score uses that instant, so opening the app tomorrow does not move the numbers.
 
 ## Title normalization
 
@@ -141,8 +141,8 @@ Source checkboxes and the search box run before clustering. A topic that was hel
 
 ## Brief
 
-`renderBrief` writes the same counts, components, and equation the detail pane shows, plus every clustered signal, its engagement count, and its locator, with wording that matches live or sample mode. The download is a client-side Blob. Nothing is uploaded.
+`renderBrief` writes the same counts, components, and equation the detail pane shows, plus every clustered signal, its sample engagement count, and its sample locator. The download is a client-side Blob. Nothing is uploaded.
 
 ## Tests
 
-`src/test/velocity.test.ts` locks the formula, the window boundaries, and the bundled scores above. `src/test/cluster.test.ts` locks normalization, the two-word overlap rule, the membership of every bundled story, and the label order. `src/test/brief.test.ts` checks that the PocketReason brief carries the sample notice and the score 86. `src/test/live.test.ts` covers the three live mappers and the partial-failure behavior of `loadLiveDataset`.
+`src/test/velocity.test.ts` locks the formula, the window boundaries, and the bundled scores above. `src/test/cluster.test.ts` locks normalization, the two-word overlap rule, the membership of every bundled story, and the label order. `src/test/brief.test.ts` checks that the PocketReason brief carries the sample notice and the score 86.
