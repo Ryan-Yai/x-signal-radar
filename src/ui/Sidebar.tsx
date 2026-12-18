@@ -31,7 +31,7 @@ export function Sidebar({
   return (
     <aside className="sidebar">
       <label className="field" htmlFor="signal-search">
-        <span>Search sample signals</span>
+        <span>Search signals</span>
         <input
           id="signal-search"
           value={query}
@@ -51,9 +51,9 @@ export function Sidebar({
       </label>
 
       <fieldset className="source-fieldset">
-        <legend>Sample sources</legend>
+        <legend>Sources</legend>
         <p className="fine">
-          Showing {showing} of {total} sample signals. Filters run before clustering.
+          Showing {showing} of {total} signals. Filters run before clustering.
         </p>
         {SOURCE_ORDER.map((source) => (
           <label key={source} className={`check source-${source}`}>
@@ -83,7 +83,7 @@ export function Sidebar({
           {liveLoaders.map((loader) => (
             <li key={loader.id}>
               <span>{loader.label}</span>
-              <strong>Not configured</strong>
+              <strong>{loader.status === "ready" ? "Live" : "Not configured"}</strong>
               <p>{loader.detail}</p>
             </li>
           ))}

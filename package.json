@@ -2,7 +2,7 @@
   "name": "x-signal-radar",
   "version": "0.1.0",
   "private": false,
-  "description": "Offline radar that clusters sample AI and tech signals and scores which topics are accelerating.",
+  "description": "AI/tech topic radar: clusters live Hacker News, arXiv, and GitHub signals (sample fallback offline) and scores which topics are accelerating.",
   "license": "MIT",
   "type": "module",
   "engines": {

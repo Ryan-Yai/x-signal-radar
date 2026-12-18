@@ -206,19 +206,18 @@ describe("filters and sort", () => {
 });
 
 describe("loaders", () => {
-  it("loads the bundled dataset and refuses the live adapters", async () => {
+  it("loads the bundled dataset; only the paid X adapter is not configured", async () => {
     const loaded = await sampleLoader.load();
     expect(loaded.signals).toBe(SAMPLE_SIGNALS);
     expect(sampleLoader.status).toBe("ready");
+    // Order: X, arXiv, GitHub, Hacker News. X stays off because its API is paid.
     expect(liveLoaders.map((loader) => loader.status)).toEqual([
       "not_configured",
-      "not_configured",
-      "not_configured",
-      "not_configured",
+      "ready",
+      "ready",
+      "ready",
     ]);
-    for (const loader of liveLoaders) {
-      await expect(loader.load()).rejects.toThrow(/not configured/i);
-    }
+    await expect(liveLoaders[0].load()).rejects.toThrow(/not configured/i);
   });
 });
 

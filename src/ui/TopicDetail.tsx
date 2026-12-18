@@ -15,10 +15,11 @@ interface TopicDetailProps {
   topTopicId: string | null;
   days: string[];
   notice: string;
+  kind: "sample" | "live";
   onReset: () => void;
 }
 
-export function TopicDetail({ topic, mode, topTopicId, days, notice, onReset }: TopicDetailProps) {
+export function TopicDetail({ topic, mode, topTopicId, days, notice, kind, onReset }: TopicDetailProps) {
   const panelRef = useRef<HTMLElement>(null);
   useEffect(() => {
     panelRef.current?.scrollTo({ top: 0 });
@@ -29,11 +30,11 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, onReset }: 
       <section className="detail" ref={panelRef} data-testid="topic-detail">
         <div className="empty-copy">
           <p className="kicker">Topic</p>
-          <h2>{mode === "missing" ? "Topic not in this view" : "No sample signals"}</h2>
+          <h2>{mode === "missing" ? "Topic not in this view" : "No signals"}</h2>
           <p>
             {mode === "missing"
-              ? "The selected topic has no sample signals under the current source filters and search."
-              : "Clear the search or turn a source back on. The bundled dataset stays loaded."}
+              ? "The selected topic has no signals under the current source filters and search."
+              : "Clear the search or turn a source back on."}
           </p>
           <div className="button-row">
             <button type="button" className="ghost" onClick={onReset}>
@@ -53,7 +54,7 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, onReset }: 
   const velocity = topic.velocity;
   const representative = topic.signals.find((signal) => signal.id === topic.representativeId) ?? topic.signals[0];
   const counts = countsByDay(topic.signals, days);
-  const markdown = renderBrief(topic, { notice });
+  const markdown = renderBrief(topic, { notice, kind });
   const newest = [...topic.signals].reverse();
   const dayText = days.map((day, index) => `${formatDay(day)} ${counts[index] ?? 0}`).join(", ");
 
@@ -144,7 +145,7 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, onReset }: 
       ) : null}
 
       <div className="detail-block">
-        <h3>Clustered sample signals</h3>
+        <h3>Clustered signals</h3>
         <ol className="signal-list">
           {newest.map((signal) => (
             <li key={signal.id}>
@@ -156,9 +157,9 @@ export function TopicDetail({ topic, mode, topTopicId, days, notice, onReset }: 
               <p className="signal-title">{signal.title}</p>
               <p className="signal-summary">{signal.summary}</p>
               <p className="fine">
-                {signal.author} · {signal.engagement.count} sample {signal.engagement.kind} ·{" "}
+                {signal.author} · {signal.engagement.count} {signal.engagement.kind} ·{" "}
                 <a href={signal.sampleLocator} rel="noreferrer">
-                  Sample locator
+                  Source link
                 </a>
               </p>
             </li>
